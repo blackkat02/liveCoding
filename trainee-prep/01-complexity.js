@@ -73,7 +73,15 @@ function intersection(a, b) {
 //   firstDuplicate([1, 2, 3])          → null
 // 💡 йди зліва направо й пам'ятай, що вже бачив
 function firstDuplicate(arr) {
-  return todo();
+  set = new Set()
+
+  for (const num of arr) {
+    if (set.has(num)) return num
+
+    set.add(num)
+  }
+
+  return null;
 }
 
 // 4. countPairs(nums, k) — кількість пар індексів i < j, де nums[i] + nums[j] === k. O(n)
@@ -81,7 +89,14 @@ function firstDuplicate(arr) {
 //   countPairs([1, 1, 1], 2)      → 3   (пари індексів 0-1, 0-2, 1-2)
 // 💡 Map: число → скільки разів уже бачив. Для кожного x додай, скільки разів бачив k - x
 function countPairs(nums, k) {
-  return todo();
+  const map = new Map()
+  // nums.reduce((acc, num) => acc.set(num, (acc.get(num) ?? 0) + 1), acc)
+  // for (const num of nums) {
+  //   if (map.has(num - k))
+  // }
+
+
+  // return acc;
 }
 
 // 5. longestConsecutive(nums) — довжина найдовшої послідовності чисел, що йдуть підряд
